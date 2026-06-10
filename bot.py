@@ -75,7 +75,7 @@ async def main():
         while True:
             print("Envoi des messages...")
             await send_messages(client)
-            print("Attente de 23 minutes...")
+            print("Attente de 18 minutes...")
             await asyncio.sleep(23 * 60)
 
 asyncio.run(main())
