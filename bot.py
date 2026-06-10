@@ -56,9 +56,13 @@ CHAT_IDS = [
     "@chezkaisencard"
 ]
 
-SOURCE_CHANNEL = -1003742611229
+SOURCE_CHANNEL = "https://t.me/+_6do2VhtpYBhMjQ0"
 
 async def send_messages(client):
+    try:
+        await client(functions.channels.JoinChannelRequest(SOURCE_CHANNEL))
+    except:
+        pass
     try:
         messages = await client.get_messages(SOURCE_CHANNEL, limit=1)
         if not messages:
