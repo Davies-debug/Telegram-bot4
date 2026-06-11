@@ -1,6 +1,7 @@
 import asyncio
 from telethon import TelegramClient
 from telethon.sessions import StringSession
+from telethon.tl import functions
 
 API_ID = 37266230
 API_HASH = "c9f95b37dd021863d56426d500cc7227"
@@ -56,15 +57,15 @@ CHAT_IDS = [
     "@chezkaisencard"
 ]
 
-SOURCE_CHANNEL = "https://t.me/+_6do2VhtpYBhMjQ0"
+SOURCE_INVITE = "https://t.me/+_6do2VhtpYBhMjQ0"
 
 async def send_messages(client):
     try:
-        await client(functions.channels.JoinChannelRequest(SOURCE_CHANNEL))
-    except:
-        pass
-    try:
-        messages = await client.get_messages(SOURCE_CHANNEL, limit=1)
+        try:
+            await client(functions.messages.ImportChatInviteRequest("_6do2VhtpYBhMjQ0"))
+        except Exception:
+            pass
+        messages = await client.get_messages(SOURCE_INVITE, limit=1)
         if not messages:
             print("Aucun message trouve dans le canal source")
             return
@@ -85,7 +86,7 @@ async def main():
         while True:
             print("Envoi des messages...")
             await send_messages(client)
-            print("Attente de 17 minutes...")
-            await asyncio.sleep(23 * 60)
+            print("Attente de 15 minutes...")
+            await asyncio.sleep(15 * 60)
 
 asyncio.run(main())
